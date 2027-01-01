@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "../lib/site-config";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,7 +8,11 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
       },
-      // Explicitly allowing Answer Engines and AI Bots for AEO
+      {
+        userAgent: "OAI-SearchBot",
+        allow: "/",
+      },
+      // Preserve existing crawler rules independently of OAI-SearchBot.
       {
         userAgent: [
           "GPTBot", 
@@ -20,6 +25,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       }
     ],
-    sitemap: "https://www.serpentinetechnical.ae/sitemap.xml",
+    sitemap: SITE_URL + "/sitemap.xml",
   };
 }

@@ -13,8 +13,11 @@ const Preloader = () => {
     const hasSeenPreloader = sessionStorage.getItem("hasSeenPreloader");
     
     if (hasSeenPreloader) {
-      setShowPreloader(false);
-      return;
+      const hidePreloaderFrame = window.requestAnimationFrame(() => {
+        setShowPreloader(false);
+      });
+
+      return () => window.cancelAnimationFrame(hidePreloaderFrame);
     }
 
     // Prevent scrolling while preloader is active
@@ -42,7 +45,10 @@ const Preloader = () => {
   if (!showPreloader) return null;
 
   return (
-    <div className={`preloader-container ${isAnimating ? "is-animating" : ""}`}>
+    <div
+      aria-hidden="true"
+      className={`preloader-container ${isAnimating ? "is-animating" : ""}`}
+    >
       {/* Curtain Panels */}
       <div className="curtain curtain-left"></div>
       <div className="curtain curtain-right"></div>
@@ -59,8 +65,8 @@ const Preloader = () => {
           />
         </div>
         <div className="logo-text">
-          <h1 className="title">SERPENTINE TECHNICAL</h1>
-          <h2 className="subtitle">SERVICES L.L.C</h2>
+          <div className="title">SERPENTINE TECHNICAL</div>
+          <div className="subtitle">SERVICES L.L.C</div>
         </div>
         <div className="loading-bar-container">
           <div className="loading-bar-progress"></div>

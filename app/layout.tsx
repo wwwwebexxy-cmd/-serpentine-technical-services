@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -13,27 +13,39 @@ import {
   EMAIL,
   PHONE_NUMBERS,
   PO_BOX,
+  SITE_DESCRIPTION,
   SERVICE_AREAS,
   SITE_URL,
   WHATSAPP_URL,
 } from "../lib/site-config";
+import { galleryActivities, serviceActivities } from "../components/services-data";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title:
     "Serpentine Technical Services LLC | Drainage, Pool & Tank Cleaning in Dubai",
-  description:
-    "Licensed Dubai company for high pressure jetting, sewage and drainage, swimming pool maintenance, tank cleaning and building cleaning. Serving Dubai, Abu Dhabi and Sharjah.",
+  description: SITE_DESCRIPTION,
+  robots: {
+    index: true,
+    follow: true,
+  },
   keywords: [
     "Serpentine Technical Services",
     "high pressure jetting Dubai",
@@ -45,8 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title:
       "Serpentine Technical Services LLC | Drainage, Pool & Tank Cleaning in Dubai",
-    description:
-      "Licensed Dubai company for high pressure jetting, sewage and drainage, swimming pool maintenance, tank cleaning and building cleaning. Serving Dubai, Abu Dhabi and Sharjah.",
+    description: SITE_DESCRIPTION,
     siteName: COMPANY_NAME,
     url: SITE_URL,
     locale: "en_AE",
@@ -64,8 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title:
       "Serpentine Technical Services LLC | Drainage, Pool & Tank Cleaning in Dubai",
-    description:
-      "Licensed Dubai company for high pressure jetting, sewage and drainage, swimming pool maintenance, tank cleaning and building cleaning. Serving Dubai, Abu Dhabi and Sharjah.",
+    description: SITE_DESCRIPTION,
     images: ["/images/serpentine/serpentine-og.jpg"],
   },
   other: {
@@ -76,31 +86,85 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": SITE_URL + "/#business",
   name: COMPANY_NAME,
+  legalName: COMPANY_NAME,
   alternateName: COMPANY_NAME_AR,
   url: SITE_URL,
   logo: SITE_URL + "/serpentine-logo.png",
+  image: SITE_URL + "/images/serpentine/serpentine-og.jpg",
+  description: SITE_DESCRIPTION,
   email: EMAIL,
   telephone: PHONE_NUMBERS[0].display,
-  contactPoint: PHONE_NUMBERS.map((phone) => ({
-    "@type": "ContactPoint",
-    telephone: phone.display,
-    contactType: "customer service",
-  })),
+  contactPoint: [
+    ...PHONE_NUMBERS.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: phone.display,
+      contactType: "customer service",
+    })),
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      url: WHATSAPP_URL,
+    },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: ADDRESS,
     addressLocality: "Dubai",
     addressRegion: "Dubai",
-    postalCode: PO_BOX,
+    postOfficeBoxNumber: PO_BOX,
     addressCountry: "AE",
   },
   areaServed: SERVICE_AREAS.map((name) => ({
     "@type": "City",
     name,
   })),
-  sameAs: [WHATSAPP_URL],
+  identifier: [
+    {
+      "@type": "PropertyValue",
+      propertyID: "Dubai Department of Economy and Tourism License No.",
+      value: "770937",
+    },
+    {
+      "@type": "PropertyValue",
+      propertyID: "Commercial Register No.",
+      value: "2972804",
+    },
+    {
+      "@type": "PropertyValue",
+      propertyID: "DCCI No.",
+      value: "280039",
+    },
+  ],
+  hasOfferCatalog: [
+    {
+      "@type": "OfferCatalog",
+      name: "Licensed Technical Activities",
+      itemListElement: serviceActivities.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+        },
+      })),
+    },
+    {
+      "@type": "OfferCatalog",
+      name: "Technical Services Gallery",
+      itemListElement: galleryActivities.map((service, index) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name:
+            index === 3
+              ? "Air-Conditioning, Ventilation & Air Filtration Systems"
+              : service.title,
+        },
+      })),
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -112,7 +176,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col">

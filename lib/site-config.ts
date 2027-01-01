@@ -1,6 +1,8 @@
 export const COMPANY_NAME = "SERPENTINE TECHNICAL SERVICES L.L.C";
 export const COMPANY_NAME_AR = "سيربنتاين للخدمات الفنية ش.ذ.م.م";
 export const SITE_URL = "https://www.serpentinetechnical.ae";
+export const SITE_DESCRIPTION =
+  "Serpentine Technical Services L.L.C. provides plumbing, drainage, high-pressure jetting, tank and building cleaning, and pool installation and maintenance in Dubai, Abu Dhabi and Sharjah.";
 export const EMAIL = "info@serpentinetechnical.ae";
 export const WHATSAPP_NUMBER = "971521112596";
 export const WHATSAPP_URL = "https://wa.me/" + WHATSAPP_NUMBER;

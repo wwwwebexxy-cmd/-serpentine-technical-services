@@ -5,6 +5,127 @@ import ScrollReveal from "./ScrollReveal";
 import styles from "./StickyFeatures.module.css";
 import { galleryActivities } from "./services-data";
 
+type ScrollingServiceCopy = {
+  title?: string;
+  shortDescriptor?: string;
+  description?: string;
+  points: [string, string, string];
+};
+
+const scrollingServiceCopy: ScrollingServiceCopy[] = [
+  {
+    description:
+      "Plumbing and sanitary installation for property water-supply and sanitary systems.",
+    points: [
+      "Water-supply and drainage pipe installation",
+      "Sanitary fixture installation and replacement",
+      "Leak checks and plumbing maintenance",
+    ],
+  },
+  {
+    description: "GRP / RCP tank cleaning with disinfection and sanitization.",
+    points: [
+      "GRP / RCP tank cleaning",
+      "Disinfection & sanitization",
+      "Safety PPE & confined-space care",
+    ],
+  },
+  {
+    description:
+      "Drainage jetting, blockage clearing, sewage and storm line cleaning, sump pit cleaning and vacuum coordination. Clear flow, no bad smell, before / after proof.",
+    points: [
+      "High-pressure jetting & blockage clearing",
+      "Sewage / storm line & sump pit cleaning",
+      "Before / after work pictures",
+    ],
+  },
+  {
+    title: "Air-Conditioning, Ventilation & Air Filtration Systems",
+    description:
+      "Installation and maintenance of air-conditioning, ventilation and air filtration systems.",
+    points: [
+      "AC installation & maintenance",
+      "Ventilation system installation & servicing",
+      "Air filtration system installation & maintenance",
+    ],
+  },
+  {
+    points: [
+      "Floor and wall tile installation",
+      "Tile replacement and repair",
+      "Grouting and finishing",
+    ],
+  },
+  {
+    description:
+      "Building entrance, facade glass, marble floor, parking, common area and post-construction deep cleaning with professional machines.",
+    points: [
+      "Facade & glass cleaning",
+      "Marble / floor deep cleaning",
+      "Post-construction cleaning",
+    ],
+  },
+  {
+    points: [
+      "Pump and motor equipment installation / maintenance",
+      "Control panel and equipment checks",
+      "Electromechanical equipment servicing",
+    ],
+  },
+  {
+    description:
+      "Pool installation support, deep cleaning, green-to-clean treatment, filter cleaning, tile scrubbing, chemical balancing and regular maintenance.",
+    points: [
+      "Green-to-crystal-clear pool cleaning",
+      "Chemical balancing & testing",
+      "Weekly / monthly maintenance",
+    ],
+  },
+  {
+    points: [
+      "Wall surface preparation",
+      "Internal & external plaster application",
+      "Plaster repair and smooth finishing",
+    ],
+  },
+  {
+    points: [
+      "Interior & exterior painting",
+      "Surface preparation, putty & primer",
+      "Final coats and touch-ups",
+    ],
+  },
+  {
+    description:
+      "Drainage jetting, blockage clearing, sewage and storm line cleaning, sump pit cleaning and vacuum coordination.",
+    points: [
+      "High-pressure jetting & blockage clearing",
+      "Sewage / storm line cleaning",
+      "Sump pit cleaning and before / after work pictures",
+    ],
+  },
+  {
+    shortDescriptor: "Mosaic Tiles • Grouting • Waterproofing",
+    description:
+      "New mosaic tile installation, broken tile replacement, epoxy grouting, waterproofing, coping stone, pool deck tiles and full pool renovation.",
+    points: [
+      "Mosaic tile installation",
+      "Broken tile & grout repair",
+      "Waterproofing before tiling",
+    ],
+  },
+  {
+    shortDescriptor: "Pump • Filter • Chlorinator",
+    description:
+      "Pump, sand / cartridge filter, chlorinator / salt system, UV, heater and chiller, lights, piping, valves, control panel and automation installation and maintenance.",
+    points: [
+      "Pump & filter installation / replacement",
+      "Chlorinator & salt system",
+      "Annual maintenance contract (AMC)",
+    ],
+  },
+];
+
 const amcCards = [
   {
     title: "Pool Cleaning & Chemical Treatment (AMC)",
@@ -99,6 +220,7 @@ export default function StickyFeatures() {
             <div className={styles.sliderTrack}>
               {[...galleryActivities, ...galleryActivities].map((item, index) => {
                 const duplicate = index >= galleryActivities.length;
+                const copy = scrollingServiceCopy[index % galleryActivities.length];
                 return (
                   <article
                     key={item.title + "-" + index}
@@ -117,8 +239,18 @@ export default function StickyFeatures() {
                       className={styles.slideImage}
                     />
                     <div className={styles.slideContent}>
-                      <h3 className={styles.slideTitle}>{item.title}</h3>
-                      <p className={styles.slideDesc}>{item.category}</p>
+                      <h3 className={styles.slideTitle}>{copy.title ?? item.title}</h3>
+                      {copy.shortDescriptor && (
+                        <p className={styles.slideDescriptor}>{copy.shortDescriptor}</p>
+                      )}
+                      {copy.description && (
+                        <p className={styles.slideDesc}>{copy.description}</p>
+                      )}
+                      <ul className={styles.slidePoints}>
+                        {copy.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
                     </div>
                   </article>
                 );

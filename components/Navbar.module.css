@@ -27,6 +27,21 @@
   color: var(--foreground);
 }
 
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logoText {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
 .logoImage {
   display: block;
   width: 56px;
@@ -87,6 +102,20 @@
   padding: 0.5rem;
 }
 
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navContainer {
+    padding: 0 1.5rem;
+  }
+
+  .navLinks {
+    gap: 1.5rem;
+  }
+
+  .logoText {
+    font-size: 1rem;
+  }
+}
+
 @media (max-width: 768px) {
   .navbar {
     padding: 0.75rem 1rem;
@@ -97,6 +126,10 @@
   
   .logo {
     font-size: 1.25rem;
+  }
+
+  .logoText {
+    font-size: 1rem;
   }
 
   .navContainer {

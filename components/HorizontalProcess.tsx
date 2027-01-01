@@ -24,8 +24,6 @@ const HorizontalProcess = () => {
     () => {
       if (!sectionRef.current || !wrapperRef.current) return;
 
-      const cardsCount = cards.length;
-
       // Calculate the exact distance we need to scroll horizontally.
       // It's the total width of the inner wrapper minus the width of the section container (avoids scrollbar discrepancies).
       const getScrollAmount = () => wrapperRef.current!.offsetWidth - sectionRef.current!.offsetWidth;

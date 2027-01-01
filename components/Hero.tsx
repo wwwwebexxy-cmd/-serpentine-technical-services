@@ -38,6 +38,11 @@ export default function Hero() {
             preload={index === 0}
             className={[
               styles.heroImage,
+              index === 0
+                ? styles.heroImageSlideOne
+                : index === 1
+                  ? styles.heroImageSlideTwo
+                  : styles.heroImageSlideThree,
               index === activeSlide ? styles.activeSlide : "",
             ].join(" ")}
           />

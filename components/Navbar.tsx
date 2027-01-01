@@ -14,7 +14,7 @@ export default function Navbar() {
     <nav className={styles.navbar} aria-label="Main navigation">
       <div className={styles.navContainer}>
         <div className={styles.logo}>
-          <Link href="#home" aria-label={COMPANY_NAME + " home"}>
+          <Link href="#home" className={styles.logoLink} aria-label={COMPANY_NAME + " home"}>
             <Image
               src="/serpentine-logo.png"
               alt=""
@@ -22,6 +22,7 @@ export default function Navbar() {
               height={882}
               className={styles.logoImage}
             />
+            <span className={styles.logoText}>Serpentine Technical</span>
           </Link>
         </div>
 
