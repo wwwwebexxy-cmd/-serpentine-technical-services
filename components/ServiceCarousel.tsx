@@ -8,7 +8,7 @@ import { serviceActivities } from "./services-data";
 
 export default function ServiceCarousel() {
   return (
-    <section className="py-20 overflow-hidden" id="services">
+    <section className="py-20" id="services">
       <div className="container mb-12">
         <ScrollReveal direction="up" delay={0.1}>
           <h2 className="section-title text-gradient text-center">Major Activities</h2>
@@ -20,21 +20,18 @@ export default function ServiceCarousel() {
         </ScrollReveal>
       </div>
 
-      <div className={styles.gridContainer} role="region" aria-label="Licensed activities carousel">
+      <div className={styles.gridContainer} role="region" aria-label="Licensed activities grid">
         <div className={styles.grid}>
-          {[...serviceActivities, ...serviceActivities].map((service, index) => {
-            const duplicate = index >= serviceActivities.length;
-            return (
+          {serviceActivities.map((service) => (
               <article
-                key={`${service.title}-${index}`}
-                className={`${styles.card} ${duplicate ? styles.duplicateCard : ""}`}
-                aria-hidden={duplicate}
+                key={service.title}
+                className={styles.card}
               >
                 <Image
                   src={service.image}
-                  alt={duplicate ? "" : service.imageAlt}
+                  alt={service.imageAlt}
                   fill
-                  sizes="(max-width: 768px) min(72vw, 280px), (max-width: 1100px) 33vw, 25vw"
+                  sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1100px) 50vw, 25vw"
                   className={styles.cardImage}
                 />
                 <div className={styles.overlay}>
@@ -46,14 +43,12 @@ export default function ServiceCarousel() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={"Enquire on WhatsApp about " + service.title}
-                    tabIndex={duplicate ? -1 : undefined}
                   >
                     Enquire on WhatsApp
                   </a>
                 </div>
               </article>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>
