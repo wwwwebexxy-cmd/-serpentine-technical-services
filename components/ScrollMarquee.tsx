@@ -44,8 +44,8 @@ const ScrollMarquee = () => {
         ref={textRef}
         className={styles.track}
       >
-        <span>BAITH AL KHOUR • FURNITURE • SOFAS • CURTAINS • CARPETS • INTERIOR DESIGN • </span>
-        <span aria-hidden="true">BAITH AL KHOUR • FURNITURE • SOFAS • CURTAINS • CARPETS • INTERIOR DESIGN • </span>
+        <span>Serpentine Technical Services • Quality • Safety • Reliability</span>
+        <span aria-hidden="true">Serpentine Technical Services • Quality • Safety • Reliability</span>
       </div>
     </div>
   );

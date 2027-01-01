@@ -50,11 +50,17 @@ const Preloader = () => {
       {/* Logo Container */}
       <div className={`preloader-content ${isAnimating ? "fade-out" : ""}`}>
         <div className="logo-box">
-          <Image src="/baith-al-khour-logo.png" alt="Baith Al Khour Furniture" width={150} height={150} className="logo-svg" />
+          <Image
+            src="/serpentine-logo.png"
+            alt=""
+            width={734}
+            height={882}
+            className="logo-svg"
+          />
         </div>
         <div className="logo-text">
-          <h1 className="title">BAITH AL KHOUR</h1>
-          <h2 className="subtitle">FURNITURE</h2>
+          <h1 className="title">SERPENTINE TECHNICAL</h1>
+          <h2 className="subtitle">SERVICES L.L.C</h2>
         </div>
         <div className="loading-bar-container">
           <div className="loading-bar-progress"></div>

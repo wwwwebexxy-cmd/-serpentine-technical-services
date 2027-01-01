@@ -6,6 +6,17 @@ import Footer from "../components/Footer";
 import ScrollToTop from "../components/ScrollToTop";
 import Preloader from "../components/Preloader";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
+import {
+  ADDRESS,
+  COMPANY_NAME,
+  COMPANY_NAME_AR,
+  EMAIL,
+  PHONE_NUMBERS,
+  PO_BOX,
+  SERVICE_AREAS,
+  SITE_URL,
+  WHATSAPP_URL,
+} from "../lib/site-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,34 +29,78 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Baith Al Khour Furniture | Sofas & Interiors in Sharjah",
-  description: "Discover sofas, upholstery, carpets, curtains, and interior design at Baith Al Khour Furniture in Lulayyah, Sharjah, UAE.",
-  keywords: ["Baith Al Khour Furniture", "Sharjah furniture", "sofas", "upholstery", "carpets", "curtains", "interior design"],
+  metadataBase: new URL(SITE_URL),
+  title:
+    "Serpentine Technical Services LLC | Drainage, Pool & Tank Cleaning in Dubai",
+  description:
+    "Licensed Dubai company for high pressure jetting, sewage and drainage, swimming pool maintenance, tank cleaning and building cleaning. Serving Dubai, Abu Dhabi and Sharjah.",
+  keywords: [
+    "Serpentine Technical Services",
+    "high pressure jetting Dubai",
+    "sewage and drainage contracting Dubai",
+    "swimming pool maintenance Dubai",
+    "tank cleaning Dubai",
+    "building cleaning Dubai",
+  ],
   openGraph: {
-    title: "Baith Al Khour Furniture",
-    description: "Furniture and interiors in Lulayyah, Sharjah.",
-    siteName: "Baith Al Khour Furniture",
+    title:
+      "Serpentine Technical Services LLC | Drainage, Pool & Tank Cleaning in Dubai",
+    description:
+      "Licensed Dubai company for high pressure jetting, sewage and drainage, swimming pool maintenance, tank cleaning and building cleaning. Serving Dubai, Abu Dhabi and Sharjah.",
+    siteName: COMPANY_NAME,
+    url: SITE_URL,
     locale: "en_AE",
     type: "website",
+    images: [
+      {
+        url: "/images/serpentine/serpentine-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Serpentine Technical Services logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Serpentine Technical Services LLC | Drainage, Pool & Tank Cleaning in Dubai",
+    description:
+      "Licensed Dubai company for high pressure jetting, sewage and drainage, swimming pool maintenance, tank cleaning and building cleaning. Serving Dubai, Abu Dhabi and Sharjah.",
+    images: ["/images/serpentine/serpentine-og.jpg"],
   },
   other: {
-    "geo.region": "AE-SH",
-    "geo.placename": "Lulayyah, Sharjah"
-  }
+    "geo.region": "AE-DU",
+    "geo.placename": "Dubai",
+  },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "FurnitureStore",
-  "name": "Baith Al Khour Furniture",
-  "telephone": ["+971566608622", "+971545026916"],
-  "address": {
+  "@type": "ProfessionalService",
+  name: COMPANY_NAME,
+  alternateName: COMPANY_NAME_AR,
+  url: SITE_URL,
+  logo: SITE_URL + "/serpentine-logo.png",
+  email: EMAIL,
+  telephone: PHONE_NUMBERS[0].display,
+  contactPoint: PHONE_NUMBERS.map((phone) => ({
+    "@type": "ContactPoint",
+    telephone: phone.display,
+    contactType: "customer service",
+  })),
+  address: {
     "@type": "PostalAddress",
-    "streetAddress": "Khorfakkan Main Street",
-    "addressLocality": "Lulayyah",
-    "addressRegion": "Sharjah",
-    "addressCountry": "AE"
-  }
+    streetAddress: ADDRESS,
+    addressLocality: "Dubai",
+    addressRegion: "Dubai",
+    postalCode: PO_BOX,
+    addressCountry: "AE",
+  },
+  areaServed: SERVICE_AREAS.map((name) => ({
+    "@type": "City",
+    name,
+  })),
+  sameAs: [WHATSAPP_URL],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -63,9 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         <Preloader />
         <Navbar />
-        <div className="flex-1">
-          {children}
-        </div>
+        <div className="flex-1">{children}</div>
         <Footer />
         <ScrollToTop />
         <FloatingWhatsApp />

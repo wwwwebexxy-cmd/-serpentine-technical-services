@@ -28,10 +28,9 @@
 
 .logoImage {
   display: block;
-  width: 112px;
-  height: 112px;
+  width: 82px;
+  height: 98px;
   object-fit: contain;
-  clip-path: circle(49% at 50% 50%);
 }
 
 .description {
@@ -85,7 +84,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(149, 98, 0, 0.08);
+  background: rgba(0, 119, 200, 0.08);
   color: var(--foreground);
   font-size: 1.25rem;
   transition: all 0.3s ease;
@@ -117,8 +116,8 @@
     font-size: 1.25rem;
   }
   .logoImage {
-    width: 96px;
-    height: 96px;
+    width: 82px;
+    height: 98px;
   }
   .description {
     font-size: 0.875rem;

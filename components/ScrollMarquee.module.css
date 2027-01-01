@@ -27,6 +27,10 @@
   padding-right: clamp(1.5rem, 3vw, 3rem);
 }
 
+.track span::after {
+  content: " •";
+}
+
 @media (max-width: 480px) {
   .track {
     -webkit-text-stroke-width: 1px;

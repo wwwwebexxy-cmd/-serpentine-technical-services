@@ -40,6 +40,10 @@
   border: 10px solid var(--background);
 }
 
+.aboutImage {
+  object-fit: cover;
+}
+
 .textContent {
   flex: 1;
 }
@@ -80,6 +84,47 @@
   font-weight: bold;
 }
 
+.licensePanel {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--primary);
+  border-radius: 1rem;
+  background: var(--surface-alt);
+}
+
+.licenseTitle {
+  margin: 0 0 1.5rem;
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.licenseGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+}
+
+.licenseItem {
+  min-width: 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.licenseLabel {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.licenseValue {
+  margin: 0.4rem 0 0;
+  color: var(--foreground);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 @media (max-width: 992px) {
   .container {
     flex-direction: column;
@@ -89,6 +134,10 @@
   .imageWrapper {
     width: 100%;
     margin-bottom: 0;
+  }
+
+  .licenseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -111,5 +160,14 @@
   }
   .featureList li {
     font-size: 1rem;
+  }
+
+  .licenseGrid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .licensePanel {
+    padding: 1.25rem;
   }
 }
