@@ -114,6 +114,22 @@ export const additionalGalleryActivities = [
   },
 ];
 
+const galleryActivityOrder = [
+  "Tanks & Containers Cleaning Services",
+  "Sewage & Drainage Contracting",
+  "Swimming Pools Installation Works",
+  "Swimming Pool Tiles & Maintenance",
+  "Swimming Pool System & Maintenance",
+  "Plumbing & Sanitary Installation",
+  "Electromechanical Equipment Installation & Maintenance",
+  "Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance",
+  "High Pressure Jetting",
+  "Building Cleaning Services",
+  "Floor & Wall Tiling Works",
+  "Plaster Works",
+  "Painting Contracting",
+];
+
 export const galleryActivities = [
   ...serviceActivities.map(({ title, category, image, imageAlt }) => ({
     title,
@@ -122,4 +138,11 @@ export const galleryActivities = [
     imageAlt,
   })),
   ...additionalGalleryActivities,
-];
+].sort((left, right) => {
+  const leftPriority = galleryActivityOrder.indexOf(left.title);
+  const rightPriority = galleryActivityOrder.indexOf(right.title);
+  const leftOrder = leftPriority === -1 ? galleryActivityOrder.length : leftPriority;
+  const rightOrder = rightPriority === -1 ? galleryActivityOrder.length : rightPriority;
+
+  return leftOrder - rightOrder;
+});

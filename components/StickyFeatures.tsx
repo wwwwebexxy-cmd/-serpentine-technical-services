@@ -126,6 +126,9 @@ const scrollingServiceCopy: ScrollingServiceCopy[] = [
   },
 ];
 
+// Keep the existing descriptions paired with the cards in the new gallery order.
+const scrollingServiceCopyOrder = [0, 1, 2, 11, 12, 3, 7, 4, 10, 6, 5, 8, 9];
+
 const amcCards = [
   {
     title: "Pool Cleaning & Chemical Treatment (AMC)",
@@ -220,7 +223,8 @@ export default function StickyFeatures() {
             <div className={styles.sliderTrack}>
               {[...galleryActivities, ...galleryActivities].map((item, index) => {
                 const duplicate = index >= galleryActivities.length;
-                const copy = scrollingServiceCopy[index % galleryActivities.length];
+                const copyIndex = scrollingServiceCopyOrder[index % galleryActivities.length];
+                const copy = scrollingServiceCopy[copyIndex];
                 return (
                   <article
                     key={item.title + "-" + index}
