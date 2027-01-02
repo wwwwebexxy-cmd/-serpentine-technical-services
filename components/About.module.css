@@ -85,6 +85,7 @@
 }
 
 .licensePanel {
+  display: none;
   margin-top: clamp(2rem, 4vw, 4rem);
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid var(--card-border);

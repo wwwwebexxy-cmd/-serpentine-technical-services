@@ -14,15 +14,6 @@ type ScrollingServiceCopy = {
 
 const scrollingServiceCopy: ScrollingServiceCopy[] = [
   {
-    description:
-      "Plumbing and sanitary installation for property water-supply and sanitary systems.",
-    points: [
-      "Water-supply and drainage pipe installation",
-      "Sanitary fixture installation and replacement",
-      "Leak checks and plumbing maintenance",
-    ],
-  },
-  {
     description: "GRP / RCP tank cleaning with disinfection and sanitization.",
     points: [
       "GRP / RCP tank cleaning",
@@ -37,6 +28,24 @@ const scrollingServiceCopy: ScrollingServiceCopy[] = [
       "High-pressure jetting & blockage clearing",
       "Sewage / storm line & sump pit cleaning",
       "Before / after work pictures",
+    ],
+  },
+  {
+    description:
+      "Pool installation support, deep cleaning, green-to-clean treatment, filter cleaning, tile scrubbing, chemical balancing and regular maintenance.",
+    points: [
+      "Green-to-crystal-clear pool cleaning",
+      "Chemical balancing & testing",
+      "Weekly / monthly maintenance",
+    ],
+  },
+  {
+    description:
+      "Plumbing and sanitary installation for property water-supply and sanitary systems.",
+    points: [
+      "Water-supply and drainage pipe installation",
+      "Sanitary fixture installation and replacement",
+      "Leak checks and plumbing maintenance",
     ],
   },
   {
@@ -70,15 +79,6 @@ const scrollingServiceCopy: ScrollingServiceCopy[] = [
       "Pump and motor equipment installation / maintenance",
       "Control panel and equipment checks",
       "Electromechanical equipment servicing",
-    ],
-  },
-  {
-    description:
-      "Pool installation support, deep cleaning, green-to-clean treatment, filter cleaning, tile scrubbing, chemical balancing and regular maintenance.",
-    points: [
-      "Green-to-crystal-clear pool cleaning",
-      "Chemical balancing & testing",
-      "Weekly / monthly maintenance",
     ],
   },
   {
@@ -183,7 +183,7 @@ export default function StickyFeatures() {
               خدماتنا في الإمارات
             </p>
             <h2 className={styles.serviceTitle}>Our Service Area</h2>
-            <p className={styles.description}>Dubai, Abu Dhabi and Sharjah.</p>
+            <p className={styles.description}>All Over UAE</p>
           </ScrollReveal>
         </div>
 

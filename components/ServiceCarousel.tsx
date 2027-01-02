@@ -15,7 +15,7 @@ export default function ServiceCarousel() {
         </ScrollReveal>
         <ScrollReveal direction="up" delay={0.2}>
           <p className="section-subtitle text-center mx-auto">
-            Licensed technical services in Dubai, serving Dubai, Abu Dhabi and Sharjah.
+            Licensed technical services serving all over the UAE.
           </p>
         </ScrollReveal>
       </div>

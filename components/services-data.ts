@@ -6,6 +6,12 @@ export type ServiceActivity = {
   category: string;
 };
 
+const serviceActivityOrder = [
+  "Tanks & Containers Cleaning Services",
+  "Sewage & Drainage Contracting",
+  "Swimming Pools Installation Works",
+];
+
 export const serviceActivities: ServiceActivity[] = [
   {
     title: "Plumbing & Sanitary Installation",
@@ -78,7 +84,14 @@ export const serviceActivities: ServiceActivity[] = [
     imageAlt: "Illustrative interior painting work at a UAE property",
     category: "Painting Contracting",
   },
-];
+].sort((left, right) => {
+  const leftPriority = serviceActivityOrder.indexOf(left.title);
+  const rightPriority = serviceActivityOrder.indexOf(right.title);
+  const leftOrder = leftPriority === -1 ? serviceActivityOrder.length : leftPriority;
+  const rightOrder = rightPriority === -1 ? serviceActivityOrder.length : rightPriority;
+
+  return leftOrder - rightOrder;
+});
 
 export const additionalGalleryActivities = [
   {
